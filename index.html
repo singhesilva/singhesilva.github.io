@@ -14,6 +14,11 @@ details{border-bottom:1px solid var(--line);padding:20px 0}details:first-child{p
 @media(max-width:850px){.wrap{width:90%}nav{gap:18px}nav a:last-child{padding:5px 12px}.intro{width:61%}.block{grid-template-columns:1fr;gap:30px;padding:48px 0}}
 @media(max-width:720px){header{height:auto;flex-direction:column;align-items:start;padding:17px 0;gap:14px}nav{width:100%;justify-content:space-between;font-size:.88rem;gap:6px}nav a:last-child{padding:0;border:none}.intro{width:100%;padding:48px 0 210px}.intro p{font-size:1.08rem}canvas{top:auto;height:240px;width:175%;left:-75%}h1{font-size:clamp(3.25rem,13.7vw,5.5rem)}small{font-size:.74rem}.links{gap:9px}.btn{font-size:.88rem;padding:11px 13px}.social{gap:16px}.block{padding:40px 0}.tag{font-size:.79rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#projects .subtitle{display:block;font-size:1rem;font-weight:400;line-height:1.45;color:#435a5a;margin-top:3px}
+#projects summary:hover{text-decoration:none}
+#projects summary:hover .subtitle{color:var(--teal)}
+#projects details p{max-width:69ch;padding-right:0}
+#projects details[open] summary{color:var(--teal)}
 </style></head>
 <body id="top"><header class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 36 36" aria-hidden="true" style="stroke-width:4"><path d="M31 6H12C4 6 4 15 12 15H24C32 15 32 24 24 24H5M5 30H24C39 30 39 9 24 9H12"/></svg>Singhe Silva</a>
 <nav aria-label="Main"><a href="#research">Research</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav></header>
@@ -29,13 +34,48 @@ details{border-bottom:1px solid var(--line);padding:20px 0}details:first-child{p
 <article><span class="tag">Publication · Best Paper Award · 2023</span><h3>Predictive Analysis on Social Media Content to Become Viral</h3><p>S. Silva and R. Rajapaksha · 8th International Conference on Advances in Technology and Computing</p><p style="margin-top:14px">We combined visual features, sentiment and user history to predict Instagram content virality. Our model achieved an R² of 0.924 and a mean absolute percentage error of 0.151.</p><a class="paper" href="https://www.researchgate.net/publication/381852269_Predictive_Analysis_on_Social_Media_Content_to_Become_Viral">Read on ResearchGate</a></article>
 </div></section>
 <section id="projects" class="wrap block"><h2>Selected<br> projects</h2><div>
-<details open><summary>TestDataOnTheGo</summary><p>Developers describe the data they need in natural language. The framework discovers database schemas through MCP, applies business rules and validates generated SQL for retrieving, creating or updating test data.</p><b>LLMs · MCP · SQL</b></details>
-<details><summary>TestPlanAgent</summary><p>This agent uses software specifications and repository context to assess the impact of a change and draft a risk-based test plan. Python checks trace tests back to requirements and verify policy compliance.</p><b>Python · LLMs</b></details>
-<details><summary>Data Testing Framework</summary><p>I built a framework for validating distributed data pipelines across production and test environments. At least five engineering teams adopted it, and the work earned a Hall of Fame Award at Sysco LABS.</p><b>Python · Apache Airflow · AWS · Kubernetes</b></details>
-<details><summary>SUTAP</summary><p>I contributed to Sysco’s Universal Test Automation Platform, a shared SDK for UI, API and mobile testing across 200+ teams.</p><b>Java · Apache Kafka · Selenium · Appium</b></details>
-<details><summary>Logs-to-trace correlation</summary><p>At WSO2, I linked logs to traces across 19 microservices in Choreo Observability so engineers could follow requests across services. This improved troubleshooting efficiency by 25%.</p><b>Ballerina · React · KQL</b></details>
-<details><summary>TechNik</summary><p>I developed a mobile app that uses pose estimation to give athletes real-time feedback during at-home training. It achieved approximately 85% pose detection accuracy.</p><b>Flutter · OpenCV · OpenPose</b></details>
-<details><summary>Sentiment-based movie recommendations</summary><p>I built a pipeline to analyze more than 5,000 user reviews and predict movie ratings from sentiment, achieving approximately 80% classification accuracy.</p><b>Python · TextBlob · AngularJS · MySQL</b></details>
+<details open>
+<summary><span>TestDataOnTheGo<span class="subtitle">Generating test data from plain-language requests</span></span></summary>
+<p>A Playwright test might need a record that meets several business rules. Before the test can run, a developer has to find a matching record or create one. I’m building TestDataOnTheGo so developers can describe what they need in the test itself.</p>
+<p>The framework uses the Model Context Protocol (MCP) to discover the database schema. A language model combines that information with business rules to generate SQL for retrieving, creating or updating records. Automated checks validate the generated SQL before use.</p>
+<b>Playwright · MCP · PostgreSQL · LLMs</b>
+</details>
+<details>
+<summary><span>TestPlanAgent<span class="subtitle">Choosing what to test after a software change</span></span></summary>
+<p>When a requirement changes, which parts of the software are at risk, and which tests should run first? I’m developing an agent that reads specifications alongside repository context to identify affected behavior and draft a risk-based test plan.</p>
+<p>The language model proposes test scenarios. I use deterministic Python checks to verify that the plan follows testing policies and that proposed tests trace back to requirements. This gives reviewers a way to check why a test belongs in the plan.</p>
+<b>Python · LLMs · Change impact analysis</b>
+</details>
+<details>
+<summary><span>Data Testing Framework<span class="subtitle">Repeatable checks for batch and distributed data pipelines</span></span></summary>
+<p>A data check can run on incomplete results if an upstream job is still processing. I built a Python framework at Sysco LABS to validate datasets in production and test environments, then integrated Apache Airflow to schedule checks around those dependencies.</p>
+<p>Teams can repeat the same validation workflow across environments and compare data quality. At least five engineering teams adopted the framework, and I received the Hall of Fame Award at Sysco LABS’ Blueprint 2024 awards.</p>
+<b>Python · SQL · Apache Airflow · AWS · Kubernetes</b>
+</details>
+<details>
+<summary><span>SUTAP<span class="subtitle">Shared test automation for 200+ engineering teams</span></span></summary>
+<p>I contributed to Sysco’s Universal Test Automation Platform, a shared software development kit for testing web interfaces, APIs and mobile apps. It gives teams reusable components for tasks they would otherwise implement separately for each application.</p>
+<p>Teams can run tests in their continuous integration pipelines and review results in one place. The platform supports at least 200 teams at Sysco LABS, giving them a consistent way to run and maintain tests across applications.</p>
+<b>Java · Selenium · Appium · Apache Kafka · Amazon EC2</b>
+</details>
+<details>
+<summary><span>Logs-to-trace correlation<span class="subtitle">Following a request across 19 microservices</span></span></summary>
+<p>A log entry can tell an engineer what happened inside one service. To understand a failure, they also need to see where the request came from and what happened next. At WSO2, I connected individual log events to distributed traces in Choreo Observability.</p>
+<p>Engineers could follow a request and its response across 19 microservices in production. The feature improved debugging workflows for 15+ internal teams and increased troubleshooting efficiency by 25%.</p>
+<b>Ballerina · React · Material UI · KQL · Postman</b>
+</details>
+<details>
+<summary><span>TechNik<span class="subtitle">Real-time movement feedback for at-home sports training</span></span></summary>
+<p>I developed a mobile app that helps athletes review their technique while practicing at home. The app uses computer vision to estimate body position and analyze how the athlete moves during an exercise.</p>
+<p>I built the interface in Flutter and used OpenCV and OpenPose for movement analysis. The app gives corrective feedback while the athlete is moving. The pose detection component achieved approximately 85% accuracy.</p>
+<b>Flutter · Dart · OpenCV · OpenPose</b>
+</details>
+<details>
+<summary><span>Sentiment-based movie recommendations<span class="subtitle">Predicting ratings from 5,000+ written reviews</span></span></summary>
+<p>I built a recommendation system that uses the opinions people express in reviews to predict movie ratings. I processed more than 5,000 reviews, cleaned the text and used TextBlob to analyze sentiment before predicting a rating.</p>
+<p>I connected the prediction pipeline to a web interface where users could explore the reviews behind the recommendations. The rating classifier achieved approximately 80% accuracy.</p>
+<b>Python · TextBlob · AngularJS · PHP · MySQL</b>
+</details>
 </div></section>
 <section id="experience" class="wrap block"><h2>Experience</h2><div>
 <article><span class="tag">Sep 2026 – Present · Sysco LABS</span><h3>Senior Software Engineer</h3><p>I develop AI-assisted tools for test data provisioning, change impact analysis and test planning.</p></article>
